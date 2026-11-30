@@ -23,10 +23,12 @@ Ngày kiểm tra: 30/11/2026 (Asia/Saigon). Môi trường Windows, Node 24.22.1
 - Mobile 390 × 844: đã xem screenshot trang chủ và bài viết; không có tràn ngang; menu mở và điều hướng sang Góc nhìn thành công.
 - Ảnh đang tải trong các trang đã xem không có lỗi tải; kiểm tra tự động xác nhận toàn bộ tệp ảnh tham chiếu có mặt.
 - Bản production trên đường dẫn `/neo-arch-portfolio/`: trang chi tiết, ảnh, điều hướng và bộ lọc Nghỉ dưỡng hoạt động; cửa sổ ảnh căn giữa theo cả hai trục; không có console error trong phiên kiểm tra.
+- Đã triển khai GitHub Pages công khai ngày 30/11/2026: https://theanhtranqb-lab.github.io/neo-arch-portfolio/. [Workflow triển khai đầu tiên](https://github.com/theanhtranqb-lab/neo-arch-portfolio/actions/runs/46348576301) hoàn tất thành công cả job build và deploy; Linux CI đã chạy `npm ci`, kiểm tra TypeScript, 7 tests, build và kiểm tra đường dẫn.
+- Website thật trả HTTP 200. Đã mở trong trình duyệt, xác nhận ảnh hero tải được, canonical dùng đúng URL GitHub Pages, điều hướng đến Dự án thành công, bộ lọc Nội thất trả 2/6 dự án và không có console error trong phiên kiểm tra.
 
 ## Giới hạn
 
-- Chưa triển khai lên GitHub Pages vì chưa có repository đích. Workflow được cung cấp để người dùng chạy sau khi đẩy mã.
+- GitHub Pages đang phục vụ nội dung demo; tên miền riêng chưa được cấu hình.
 - Không có backend gửi thư; email, thông tin studio và dự án là minh họa.
 - Kiểm tra trình duyệt trên Chromium desktop và viewport mobile mô phỏng; chưa kiểm tra thiết bị iOS/Android thật, Safari hoặc Firefox.
 - Chưa đo Lighthouse/Core Web Vitals trên một hosting production. Không coi build thành công là chứng nhận WCAG hoặc hiệu năng thực tế.

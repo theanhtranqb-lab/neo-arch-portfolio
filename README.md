@@ -2,6 +2,10 @@
 
 Portfolio studio kiến trúc nền tối, viết bằng **Astro 7 + TypeScript + Tailwind CSS 4**. Render tĩnh, phù hợp GitHub Pages. Nội dung chính bằng tiếng Việt, ảnh và font nằm trong project.
 
+**Website:** [NEO Arch trực tuyến](https://theanhtranqb-lab.github.io/neo-arch-portfolio/) · **Mã nguồn:** [theanhtranqb-lab/neo-arch-portfolio](https://github.com/theanhtranqb-lab/neo-arch-portfolio).
+
+GitHub Pages đã được bật qua GitHub Actions. Đẩy thay đổi lên nhánh `main` để tự kiểm tra, build và cập nhật website.
+
 ## Chạy tại máy
 
 Cài Node.js **24.14 trở lên** (khuyến nghị bản trong `.nvmrc`). Giải nén gói source, mở thư mục `neo-arch-portfolio` trong Codex hoặc terminal:

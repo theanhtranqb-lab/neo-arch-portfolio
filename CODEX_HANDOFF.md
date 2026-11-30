@@ -17,14 +17,16 @@ Giải nén `neo-arch-portfolio-source.zip`, chọn thư mục `neo-arch-portfol
 
 Trang chủ, gallery dự án có tìm kiếm/bộ lọc, 6 trang dự án, studio, danh sách + 3 bài viết, liên hệ, credits và 404. Có local WebP, font tự lưu trữ, responsive, lightbox, SEO, sitemap, robots và workflow GitHub Pages. Bộ lọc giữ trạng thái bằng URL và tìm tiếng Việt không dấu.
 
-Site cấu hình trong `src/data/site.ts`; nội dung nằm trong `src/data/projects.ts` và `src/data/journal.ts`. Không cần CMS để chỉnh nội dung. Source được đặt trong nhánh `codex/neo-arch-portfolio` tại workspace gốc; ZIP không mang lịch sử Git.
+Site cấu hình trong `src/data/site.ts`; nội dung nằm trong `src/data/projects.ts` và `src/data/journal.ts`. Không cần CMS để chỉnh nội dung. Source được đặt trong nhánh `codex/neo-arch-portfolio` tại workspace gốc, theo dõi `origin/main`; ZIP không mang lịch sử Git.
+
+Repository công khai: https://github.com/theanhtranqb-lab/neo-arch-portfolio (nhánh mặc định `main`). Website đã triển khai: https://theanhtranqb-lab.github.io/neo-arch-portfolio/. GitHub Actions tự cập nhật website sau khi push lên `main`.
 
 ## Cần thông tin thật trước khi công bố
 
 - Email và thông tin thương hiệu thật; địa chỉ hiện tại là `.example`.
 - Ảnh, tên, địa điểm, diện tích, năm và mô tả công trình thật.
 - Cách tiếp nhận yêu cầu: hiện là tạo bản nháp email. Nếu cần gửi trực tiếp, phải chọn dịch vụ/backend phù hợp và cập nhật thông báo quyền riêng tư.
-- Tài khoản/repository GitHub hoặc tên miền riêng. Cấu hình tự động đã có nhưng chưa được đẩy lên tài khoản GitHub.
+- Tên miền riêng nếu cần địa chỉ khác. Bản hiện tại đã chạy trên GitHub Pages của tài khoản `theanhtranqb-lab`.
 
 ## Prompt có thể dùng để tiếp tục
 
