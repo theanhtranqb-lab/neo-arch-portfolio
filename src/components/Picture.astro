@@ -1,0 +1,6 @@
+---
+import { pathFor } from '../lib/paths';
+interface Props { name: string; alt: string; class?: string; eager?: boolean; sizes?: string; }
+const { name, alt, class: className, eager = false, sizes = '(max-width: 768px) 100vw, 60vw' } = Astro.props;
+---
+<img class={className} src={pathFor(`images/${name}.webp`)} srcset={`${pathFor(`images/${name}-800.webp`)} 800w, ${pathFor(`images/${name}.webp`)} 1800w`} sizes={sizes} alt={alt} width="1800" height="1200" loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} decoding="async" />

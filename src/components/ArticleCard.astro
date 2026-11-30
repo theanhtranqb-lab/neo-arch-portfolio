@@ -1,0 +1,12 @@
+---
+import Picture from './Picture.astro';
+import { formatDate, type Article } from '../data/journal';
+import { pathFor } from '../lib/paths';
+interface Props { article: Article; }
+const { article } = Astro.props;
+---
+<article class="article-card">
+  <a href={pathFor(`goc-nhin/${article.slug}/`)} class="article-image"><Picture name={article.image} alt={article.alt} sizes="(max-width: 768px) 100vw, 33vw" /></a>
+  <p class="article-meta">{article.category} <span>/</span> <time datetime={article.date}>{formatDate(article.date)}</time></p>
+  <h3><a href={pathFor(`goc-nhin/${article.slug}/`)}>{article.title}</a></h3><p class="muted">{article.excerpt}</p>
+</article>

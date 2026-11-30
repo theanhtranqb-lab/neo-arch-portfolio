@@ -1,0 +1,5 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { pathFor } from '../lib/paths';
+---
+<Layout title="Không tìm thấy trang" noindex><section class="shell error-page"><p class="small-label">Lỗi 404</p><h1>Không gian này<br />chưa được tìm thấy.</h1><p class="muted">Đường dẫn có thể đã thay đổi. Bạn có thể trở lại trang chủ hoặc khám phá các dự án của NEO.</p><div class="flex flex-wrap gap-4"><a href={pathFor()} class="button button-light">Về trang chủ</a><a href={pathFor('du-an/')} class="button">Khám phá dự án</a></div></section></Layout>

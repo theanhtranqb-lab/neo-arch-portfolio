@@ -1,0 +1,23 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import ContactCTA from '../../components/ContactCTA.astro';
+import { projects, categories } from '../../data/projects';
+---
+<Layout title="Dự án" description="Khám phá bộ sưu tập ý tưởng nhà ở, nội thất và không gian nghỉ dưỡng của NEO Arch.">
+  <section class="shell page-heading"><p class="small-label">Portfolio</p><div class="page-heading-row"><h1>Những nơi chốn<br />có câu chuyện.</h1><p>Những cách tiếp cận khác nhau, cùng một tinh thần: đặt trải nghiệm sống ở trung tâm của thiết kế.</p></div></section>
+  <section class="shell pb-24" aria-label="Danh mục dự án">
+    <div class="projects-toolbar" id="project-controls" hidden>
+      <div class="filter-list" role="group" aria-label="Lọc theo loại dự án">{categories.map(category => <button type="button" class="filter-button" data-filter={category.id} aria-pressed={category.id === 'all' ? 'true' : 'false'}>{category.label}<span>{category.id === 'all' ? projects.length : projects.filter(p => p.category === category.id).length}</span></button>)}</div>
+      <label class="search-field"><span class="sr-only">Tìm theo tên, địa điểm hoặc năm</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="project-search" type="search" placeholder="Tìm một không gian…" autocomplete="off" maxlength="100" /></label>
+    </div>
+    <p class="result-count" id="project-count" role="status" aria-live="polite">{projects.length} dự án ý tưởng</p>
+    <div class="project-grid">{projects.map((project, index) => <ProjectCard project={project} eager={index < 2} />)}</div>
+    <div class="empty-state" id="no-projects" hidden><h2>Chưa tìm thấy không gian này.</h2><p class="muted">Thử một tên, địa điểm khác hoặc xem lại toàn bộ dự án.</p><button class="button" id="clear-filters" type="button">Xóa bộ lọc</button></div>
+    <p class="demo-note mt-12">Tất cả dự án, địa điểm và thông số trên trang là dữ liệu minh họa. Xem nguồn ảnh tại cuối trang.</p>
+  </section>
+  <ContactCTA />
+</Layout>
+<script>
+  import '../../scripts/project-filter';
+</script>

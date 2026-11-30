@@ -1,0 +1,11 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import ContactCTA from '../../components/ContactCTA.astro';
+import { articles } from '../../data/journal';
+---
+<Layout title="Góc nhìn" description="Những câu chuyện về ánh sáng, vật liệu và cách kiến trúc làm phong phú trải nghiệm sống.">
+  <section class="shell page-heading"><p class="small-label">Nhật ký thiết kế</p><div class="page-heading-row"><h1>Nhìn chậm.<br />Nghĩ sâu.</h1><p>Những quan sát về kiến trúc, vật liệu và cuộc sống. Một nơi để ghi lại những điều khiến chúng tôi dừng lại.</p></div></section>
+  <section class="shell pb-24" aria-label="Bài viết"><div class="articles-grid">{articles.map(article => <ArticleCard article={article} />)}</div><p class="demo-note mt-12">Bài viết biên soạn làm nội dung mẫu cho portfolio.</p></section>
+  <ContactCTA />
+</Layout>

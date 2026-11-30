@@ -1,0 +1,51 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Picture from '../components/Picture.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import ContactCTA from '../components/ContactCTA.astro';
+import { projects } from '../data/projects';
+import { articles } from '../data/journal';
+import { services } from '../data/site';
+import { pathFor } from '../lib/paths';
+---
+<Layout>
+  <section class="home-hero" aria-labelledby="hero-title">
+    <div class="hero-photo"><Picture name="still-house" alt="Không gian sống mở với gỗ tự nhiên, sofa sáng màu và cửa kính rộng" eager sizes="100vw" /></div>
+    <div class="shell hero-content">
+      <p class="hero-kicker">Kiến trúc & Nội thất đương đại</p>
+      <h1 class="hero-title" id="hero-title">Không gian.<br />Có chiều sâu.</h1>
+      <p class="hero-description">Chúng tôi kiến tạo những không gian chạm đến cảm xúc. Tinh giản trong hình thức, trọn vẹn trong trải nghiệm.</p>
+      <a class="button" href={pathFor('du-an/')}>Khám phá dự án <span aria-hidden="true">+</span></a>
+    </div>
+    <span class="hero-scroll" aria-hidden="true">Chậm lại để cảm nhận</span>
+    <div class="hero-caption"><span>Dự án ý tưởng · 2025</span><a href={pathFor('du-an/the-still-house/')}>The Still House</a></div>
+  </section>
+
+  <section class="shell intro-strip" aria-label="Triết lý thiết kế">
+    <p class="small-label">Góc nhìn của NEO</p>
+    <p class="intro-statement">Kiến trúc không chỉ là những gì ta nhìn thấy. Đó là cách ánh sáng đi qua, vật liệu chạm vào và cuộc sống diễn ra mỗi ngày.</p>
+  </section>
+
+  <section class="shell section-space">
+    <div class="section-header"><div><p class="small-label">Những không gian chúng tôi hình dung</p><h2>Dự án chọn lọc</h2></div><a class="text-link" href={pathFor('du-an/')}>Xem tất cả dự án</a></div>
+    <div class="project-grid staggered">{projects.filter(p => p.featured).map(project => <ProjectCard project={project} />)}</div>
+    <p class="demo-note mt-10">Các dự án là nội dung ý tưởng minh họa cho portfolio; hình ảnh không phải ảnh công trình thực tế của NEO.</p>
+  </section>
+
+  <section class="studio-preview" aria-labelledby="studio-heading">
+    <div class="studio-preview-image"><Picture name="studio" alt="Không gian làm việc sáng, có bàn chung và cây xanh" /></div>
+    <div class="studio-preview-content"><p class="small-label">Về NEO Arch</p><h2>Mỗi không gian,<br />một câu chuyện riêng.</h2><p>Chúng tôi tin rằng thiết kế tốt bắt đầu bằng việc lắng nghe. Từ một nếp sinh hoạt nhỏ đến tinh thần của khu đất, mọi chi tiết đều có thể trở thành khởi đầu cho một ý tưởng có ý nghĩa.</p><a class="text-link" href={pathFor('studio/')}>Tìm hiểu về studio</a></div>
+  </section>
+
+  <section class="shell section-space">
+    <div class="section-header"><div><p class="small-label">Từ ý tưởng đến không gian sống</p><h2>Điều chúng tôi làm</h2></div></div>
+    <div class="services-grid">{services.map(service => <article class="service"><h3>{service.title}</h3><p>{service.text}</p><p class="service-detail">{service.detail}</p></article>)}</div>
+  </section>
+
+  <section class="shell section-space journal-section">
+    <div class="section-header"><div><p class="small-label">Quan sát, suy ngẫm & chia sẻ</p><h2>Góc nhìn</h2></div><a class="text-link" href={pathFor('goc-nhin/')}>Đọc thêm câu chuyện</a></div>
+    <div class="articles-grid">{articles.map(article => <ArticleCard article={article} />)}</div>
+  </section>
+  <ContactCTA />
+</Layout>

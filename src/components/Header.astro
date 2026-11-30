@@ -1,0 +1,40 @@
+---
+import Brand from './Brand.astro';
+import { pathFor } from '../lib/paths';
+const links = [ ['du-an/', 'Dự án'], ['studio/', 'Studio'], ['goc-nhin/', 'Góc nhìn'], ['lien-he/', 'Liên hệ'] ];
+const pathname = Astro.url.pathname;
+---
+<header class="site-header">
+  <div class="shell header-inner">
+    <Brand />
+    <button class="menu-toggle" aria-expanded="false" aria-controls="main-navigation" aria-label="Mở menu điều hướng" hidden>
+      <span></span><span></span>
+    </button>
+    <nav id="main-navigation" aria-label="Điều hướng chính">
+      {links.map(([href, label]) => <a href={pathFor(href)} aria-current={pathname.startsWith(pathFor(href)) ? 'page' : undefined} class:list={['nav-link', { 'nav-contact': href === 'lien-he/' }]}>{label}</a>)}
+    </nav>
+  </div>
+</header>
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
+  const nav = document.querySelector<HTMLElement>('#main-navigation');
+  if (toggle && nav) {
+    toggle.hidden = false;
+    const closeMenu = () => {
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.setAttribute('aria-label', 'Mở menu điều hướng');
+      nav.classList.remove('is-open');
+    };
+    toggle.addEventListener('click', () => {
+      const open = toggle.getAttribute('aria-expanded') !== 'true';
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Đóng menu điều hướng' : 'Mở menu điều hướng');
+      nav.classList.toggle('is-open', open);
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') { closeMenu(); toggle.focus(); }
+    });
+    nav.addEventListener('click', (event) => { if ((event.target as HTMLElement).closest('a')) closeMenu(); });
+    matchMedia('(min-width: 769px)').addEventListener('change', closeMenu);
+  }
+</script>

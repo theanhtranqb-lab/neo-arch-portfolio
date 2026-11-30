@@ -1,0 +1,23 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { site } from '../../data/site';
+---
+<Layout title="Liên hệ" description="Bắt đầu cuộc trò chuyện về dự án kiến trúc hoặc nội thất tiếp theo của bạn cùng NEO Arch.">
+  <section class="shell page-heading"><p class="small-label">Kết nối cùng NEO</p><h1>Mọi điều bắt đầu<br />từ một lời chào.</h1><p class="muted">Bạn có một khu đất, một không gian cần thay đổi hay chỉ một ý tưởng vừa nảy ra? Chúng tôi sẵn sàng lắng nghe.</p></section>
+  <div class="shell contact-layout">
+    <aside class="contact-details" aria-label="Thông tin liên hệ"><p class="small-label">Viết cho chúng tôi</p><a class="contact-email" href={`mailto:${site.email}`}>{site.email}</a><button class="copy-button" type="button" data-copy-email={site.email} hidden>Sao chép email</button><p id="copy-status" class="form-helper" role="status"></p><div class="contact-info-block"><p class="small-label">Nơi chúng tôi làm việc</p><p>{site.location}</p></div><div class="contact-info-block"><p class="small-label">Dành cho một khởi đầu mới</p><p>Mô tả ý tưởng, địa điểm và thời gian dự kiến. Chúng ta có thể cùng tìm ra bước tiếp theo.</p></div><div class="contact-info-block"><p class="form-helper">Đây là bản demo. Địa chỉ có đuôi <strong>.example</strong> là địa chỉ minh họa, chưa nhận email. Cần thay email thật trước khi sử dụng.</p></div></aside>
+    <form class="contact-form" id="contact-form" data-email={site.email}>
+      <div class="form-row"><div class="form-field"><label for="name">Tên của bạn <span aria-hidden="true">*</span></label><input id="name" name="name" autocomplete="name" required maxlength="100" placeholder="Chúng tôi nên gọi bạn là…" /></div><div class="form-field"><label for="email">Email <span aria-hidden="true">*</span></label><input id="email" name="email" type="email" autocomplete="email" required maxlength="160" placeholder="ban@email.com" /></div></div>
+      <div class="form-row"><div class="form-field"><label for="service">Bạn quan tâm đến</label><select id="service" name="service"><option value="Kiến trúc">Thiết kế kiến trúc</option><option value="Nội thất">Thiết kế nội thất</option><option value="Kiến trúc & Nội thất">Kiến trúc & Nội thất</option><option value="Hợp tác khác">Hợp tác khác</option></select></div><div class="form-field"><label for="location">Địa điểm dự án</label><input id="location" name="location" autocomplete="address-level2" maxlength="160" placeholder="Thành phố / khu vực" /></div></div>
+      <div class="form-field"><label for="message">Chia sẻ đôi điều về ý tưởng <span aria-hidden="true">*</span></label><textarea id="message" name="message" required minlength="10" maxlength="4000" placeholder="Không gian bạn mong muốn, quy mô, thời gian dự kiến…"></textarea><p class="form-helper">Tối thiểu 10 ký tự. Các trường có * là bắt buộc.</p></div>
+      <p class="form-helper">Biểu mẫu tạo bản nháp để bạn xem lại. Khi email thật được cấu hình, bạn có thể mở ứng dụng email để gửi; website không lưu thông tin này.</p>
+      <button class="button button-light" type="submit" id="contact-submit" disabled>Tạo bản nháp email <span aria-hidden="true">+</span></button>
+      <noscript><p class="form-helper">Bật JavaScript để tạo bản nháp hoặc liên hệ trực tiếp qua địa chỉ email bên cạnh.</p></noscript>
+      <div class="form-result" id="form-result" role="status" hidden><p id="form-status"></p><pre id="email-preview" class="mt-4 whitespace-pre-wrap font-sans text-sm"></pre><a id="email-draft" class="text-link mt-4" hidden>Mở bản nháp trong ứng dụng email</a></div>
+    </form>
+  </div>
+  <section class="shell section-space journal-section"><p class="small-label">Trước khi bắt đầu</p><h2 class="text-3xl md:text-5xl mt-5 tracking-tight">Một vài điều bạn có thể muốn biết.</h2><div class="faq-list"><details><summary>Tôi nên chuẩn bị gì cho buổi trao đổi đầu tiên?</summary><p>Vị trí, diện tích dự kiến, nhu cầu sử dụng, khoảng ngân sách và thời gian mong muốn là những thông tin hữu ích. Nếu chưa xác định hết, bạn vẫn có thể bắt đầu từ những ưu tiên quan trọng nhất.</p></details><details><summary>Tôi có thể chỉ thiết kế nội thất không?</summary><p>Có. Phạm vi có thể là kiến trúc, nội thất hoặc thiết kế tổng thể, tùy theo tình trạng công trình và nhu cầu cụ thể của bạn.</p></details><details><summary>Biểu mẫu này có gửi thông tin tự động không?</summary><p>Không. Biểu mẫu chỉ tạo bản nháp trên thiết bị của bạn. Ở bản demo, email là địa chỉ minh họa. Sau khi chủ website cấu hình email thật, bạn có thể mở ứng dụng email, kiểm tra nội dung rồi chủ động gửi.</p></details></div></section>
+</Layout>
+<script>
+  import '../../scripts/contact';
+</script>

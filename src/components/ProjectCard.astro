@@ -1,0 +1,14 @@
+---
+import Picture from './Picture.astro';
+import { categoryLabel, type Project } from '../data/projects';
+import { pathFor } from '../lib/paths';
+interface Props { project: Project; eager?: boolean; }
+const { project, eager = false } = Astro.props;
+---
+<article class="project-card" data-project data-category={project.category} data-search={`${project.title} ${project.subtitle} ${project.location} ${project.year}`}>
+  <a href={pathFor(`du-an/${project.slug}/`)} class="project-image-link" aria-label={`Khám phá ${project.title}`}>
+    <Picture name={project.image} alt={project.alt} eager={eager} />
+    <span class="project-view" aria-hidden="true">Khám phá dự án <span>+</span></span>
+  </a>
+  <div class="project-info"><div><p class="project-meta">{categoryLabel(project.category)} <span>/</span> {project.year}</p><h3><a href={pathFor(`du-an/${project.slug}/`)}>{project.title}</a></h3><p class="project-subtitle">{project.subtitle}</p></div><span class="project-location">{project.location.split(',')[0]}</span></div>
+</article>
