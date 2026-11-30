@@ -18,6 +18,8 @@ Ngày kiểm tra: 30/11/2026 (Asia/Saigon). Môi trường Windows, Node 24.22.1
 - Bản bổ sung CMS: đăng nhập hiển thị đúng phương thức GitHub token; logo gốc tải được ở header, footer và màn hình đăng nhập. Logo sao chép nguyên tệp từ bộ nhận diện đã tạo trước đây.
 - Môi trường thử nghiệm CMS chỉ bật trong DEV: đã điền các trường thương hiệu/liên hệ, tải PNG logo lên thư viện, chèn vào nội dung, bấm Save và mở lại. Chữ và đường dẫn `/uploads/neo-arch-original.png` được giữ đúng; không có console error trong phiên thử. Dữ liệu thử nằm trong repository mô phỏng của trình duyệt, không ghi vào project hoặc GitHub thật.
 - Trang hướng dẫn quản trị đã kiểm tra trên viewport mobile 390 × 844. Logo đăng nhập được giới hạn chiều rộng mobile; trang quản trị giữ khả năng zoom.
+- Bản bổ sung CMS đã triển khai thành công qua [workflow 46350958931](https://github.com/theanhtranqb-lab/neo-arch-portfolio/actions/runs/46350958931). Đã mở `/admin/` thật trên GitHub Pages, xác nhận chỉ có phương thức đăng nhập token, logo tải được và không có console error. Trang chủ công khai đã tải lại, xác nhận cả hai logo header/footer và liên kết Quản trị dùng đúng base của repository.
+- Gói source bổ sung CMS (91 tệp) đã được giải nén độc lập ngoài workspace, cài mới bằng `npm ci`, kiểm tra TypeScript, build 18 trang và kiểm tra 527 tham chiếu thành công. Các ZIP cuối được đối chiếu nội dung với workspace và có checksum SHA-256.
 
 - Trang chủ desktop: ảnh hero, typography, vùng điều hướng và bố cục hiển thị đúng; đã xem screenshot.
 - Danh mục dự án: lọc Nội thất hiển thị 2/6; tìm `binh thanh` còn Soft Geometry; URL lưu đúng `loai` và `q`.
