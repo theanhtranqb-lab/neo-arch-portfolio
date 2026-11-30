@@ -1,0 +1,33 @@
+{
+  "slug": "soft-geometry",
+  "title": "Soft Geometry",
+  "subtitle": "Hình khối và sự mềm mại",
+  "category": "interior",
+  "location": "Bình Thạnh, TP. Hồ Chí Minh",
+  "year": 2024,
+  "area": "96 m²",
+  "image": "/images/quiet-corner.webp",
+  "alt": "Nội thất tối giản với sofa và hình khối mềm",
+  "featured": false,
+  "materials": [
+    "Vữa hiệu ứng",
+    "Gỗ sồi",
+    "Vải bouclé"
+  ],
+  "summary": "Căn hộ nhỏ với những đường nét mềm, bảng màu trung tính và đồ nội thất được lựa chọn cho nhiều cách sử dụng.",
+  "concept": "Giải phóng tầm nhìn và giảm đồ đạc để không gian nhỏ có thể thở. Một bàn lớn phục vụ cả công việc lẫn những bữa ăn cùng bạn bè.",
+  "approach": "Các bề mặt nhám dịu phản chiếu ánh sáng nhẹ nhàng. Đồ gỗ tích hợp bổ sung lưu trữ mà vẫn duy trì sự thông thoáng của mặt bằng.",
+  "gallery": [
+    {
+      "image": "/images/quiet-corner.webp",
+      "alt": "Phòng khách có bảng màu trung tính",
+      "caption": "Sự mềm mại đến từ vật liệu và ánh sáng."
+    },
+    {
+      "image": "/images/timber-room.webp",
+      "alt": "Nội thất gỗ và vải sáng màu",
+      "caption": "Đồ nội thất được lựa chọn để sử dụng lâu dài."
+    }
+  ],
+  "order": 4
+}

@@ -12,9 +12,11 @@ async function walk(directory) {
 const files = await walk(root);
 const htmlFiles = files.filter(file => file.endsWith('.html'));
 let checked = 0;
+let indexablePages = 0;
 for (const file of htmlFiles) {
   const html = await readFile(file, 'utf8');
   const relative = path.relative(root, file).replaceAll(path.sep, '/');
+  if (!/<meta[^>]+name="robots"[^>]+content="noindex/.test(html)) indexablePages++;
   if (!/<html[^>]+lang="vi"/.test(html)) failures.push(`${relative}: missing language`);
   if ((html.match(/<h1\b/g) || []).length !== 1) failures.push(`${relative}: expected one h1`);
   if (!html.includes('name="description"')) failures.push(`${relative}: missing description`);
@@ -43,7 +45,7 @@ for (const filename of ['404.html', '.nojekyll', 'robots.txt', 'sitemap.xml']) {
   if (!files.includes(path.join(root, filename))) failures.push(`Missing ${filename}`);
 }
 const sitemap = await readFile(path.join(root, 'sitemap.xml'), 'utf8');
-if ((sitemap.match(/<loc>/g) || []).length !== htmlFiles.length - 1) failures.push('Sitemap does not cover every public page');
+if ((sitemap.match(/<loc>/g) || []).length !== indexablePages) failures.push('Sitemap does not cover every indexable public page');
 if (!sitemap.includes(`${site}${base}`)) failures.push('Sitemap origin/base mismatch');
 const robots = await readFile(path.join(root, 'robots.txt'), 'utf8');
 if (!robots.includes(`${site}${base}sitemap.xml`)) failures.push('robots.txt sitemap mismatch');

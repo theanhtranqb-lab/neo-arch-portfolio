@@ -1,15 +1,16 @@
 ---
 import Brand from './Brand.astro';
-import { site } from '../data/site';
+import { site, shared } from '../data/site';
+import Lines from './Lines.astro';
 import { pathFor } from '../lib/paths';
 ---
 <footer class="site-footer">
   <div class="shell">
     <div class="footer-main">
-      <div><Brand /><p class="footer-thought">Không gian tốt bắt đầu<br />từ những cuộc trò chuyện.</p></div>
+      <div><Brand /><p class="footer-thought"><Lines text={shared.footerThought} /></p></div>
       <div class="footer-contact"><p class="small-label">Kết nối cùng NEO</p><a href={`mailto:${site.email}`}>{site.email}</a><p>{site.location}</p></div>
       <nav class="footer-nav" aria-label="Điều hướng cuối trang"><a href={pathFor('du-an/')}>Dự án</a><a href={pathFor('studio/')}>Về studio</a><a href={pathFor('lien-he/')}>Bắt đầu dự án</a></nav>
     </div>
-    <div class="footer-bottom"><p>© {new Date().getFullYear()} NEO Arch.</p><p>Portfolio demo · Dự án và thông tin liên hệ minh họa.</p><a href={pathFor('credits/')}>Nguồn hình ảnh</a></div>
+    <div class="footer-bottom"><p>© {new Date().getFullYear()} {site.name}.</p>{site.demo && <p>Portfolio demo · Dự án và thông tin liên hệ minh họa.</p>}<a href={pathFor('credits/')}>Nguồn hình ảnh</a><a href={pathFor('admin/')}>Quản trị</a></div>
   </div>
 </footer>

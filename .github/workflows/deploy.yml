@@ -20,6 +20,7 @@ jobs:
     env:
       SITE_URL: ${{ vars.SITE_URL }}
       BASE_PATH: ${{ vars.BASE_PATH }}
+      PUBLIC_CMS_AUTH_URL: ${{ vars.PUBLIC_CMS_AUTH_URL }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

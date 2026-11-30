@@ -1,0 +1,33 @@
+{
+  "slug": "the-courtyard",
+  "title": "The Courtyard",
+  "subtitle": "Ngôi nhà ôm một khu vườn",
+  "category": "residential",
+  "location": "Biên Hòa, Đồng Nai",
+  "year": 2024,
+  "area": "285 m²",
+  "image": "/images/garden-house.webp",
+  "alt": "Nhà đương đại với khu vườn, mặt kính và mảng tường sáng",
+  "featured": true,
+  "materials": [
+    "Gạch nung",
+    "Bê tông",
+    "Gỗ tự nhiên"
+  ],
+  "summary": "Sân vườn kết nối những không gian riêng. Một ý tưởng nhà ở hướng vào bên trong để tìm sự bình yên giữa khu dân cư.",
+  "concept": "Không gian được sắp xếp quanh khoảng sân trung tâm, giúp các thành viên dễ dàng nhìn thấy nhau nhưng vẫn có nơi ở riêng. Mỗi phòng đều tiếp cận gió và ánh sáng.",
+  "approach": "Hàng hiên sâu giảm nắng gắt, đồng thời tạo một nơi ngồi ngắm mưa. Gạch và bê tông được sử dụng với bề mặt tự nhiên để công trình đẹp hơn cùng thời gian.",
+  "gallery": [
+    {
+      "image": "/images/garden-house.webp",
+      "alt": "Mặt ngoài ngôi nhà mở ra khu vườn",
+      "caption": "Khoảng xanh gắn kết các không gian."
+    },
+    {
+      "image": "/images/still-house.webp",
+      "alt": "Không gian sống với ánh sáng tự nhiên",
+      "caption": "Ánh sáng đi sâu vào đời sống."
+    }
+  ],
+  "order": 3
+}

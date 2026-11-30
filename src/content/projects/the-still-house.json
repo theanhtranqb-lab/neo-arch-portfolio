@@ -1,0 +1,38 @@
+{
+  "slug": "the-still-house",
+  "title": "The Still House",
+  "subtitle": "Một khoảng lặng giữa thành phố",
+  "category": "residential",
+  "location": "Thảo Điền, TP. Hồ Chí Minh",
+  "year": 2025,
+  "area": "320 m²",
+  "image": "/images/still-house.webp",
+  "alt": "Không gian nhà ở với cửa kính lớn, gỗ tự nhiên và ánh sáng dịu",
+  "featured": true,
+  "materials": [
+    "Bê tông trần",
+    "Gỗ sồi",
+    "Đá tự nhiên"
+  ],
+  "summary": "Một ngôi nhà dành chỗ cho sự tĩnh tại. Các khoảng mở kết nối đời sống thường ngày với cây xanh và ánh sáng tự nhiên.",
+  "concept": "Thay vì lấp đầy khu đất, ý tưởng bắt đầu bằng những khoảng trống. Sân trong trở thành trung tâm của ngôi nhà, đưa ánh sáng vào sâu bên trong và tạo nên những góc nhìn thay đổi theo thời gian.",
+  "approach": "Bảng vật liệu tiết chế giữ lại cảm giác chân thực của bề mặt. Gỗ làm ấm không gian, đá tạo sự vững chãi, còn những khung cửa lớn mở cuộc đối thoại với khu vườn.",
+  "gallery": [
+    {
+      "image": "/images/still-house.webp",
+      "alt": "Phòng khách thoáng với cửa kính và vật liệu gỗ",
+      "caption": "Không gian sinh hoạt mở về phía ánh sáng."
+    },
+    {
+      "image": "/images/timber-room.webp",
+      "alt": "Nội thất với ghế sofa sáng màu và chi tiết gỗ",
+      "caption": "Chất liệu tự nhiên tạo nên chiều sâu cho không gian."
+    },
+    {
+      "image": "/images/quiet-corner.webp",
+      "alt": "Góc sinh hoạt tối giản với bảng màu trung tính",
+      "caption": "Một góc nhỏ dành cho nhịp sống chậm."
+    }
+  ],
+  "order": 0
+}

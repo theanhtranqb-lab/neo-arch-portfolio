@@ -34,6 +34,7 @@ button, input, textarea, select { border-radius: 0; }
 .site-header { position: sticky; top: 0; z-index: 30; background: var(--color-canvas); border-bottom: 1px solid var(--color-line); }
 .header-inner { display: flex; align-items: center; justify-content: space-between; height: 98px; }
 .brand { display: inline-flex; align-items: center; gap: 18px; }
+.brand-logo { width: 220px; height: auto; max-width: 100%; object-fit: contain; }
 .brand-word { font-size: 3.2rem; font-weight: 650; letter-spacing: -.09em; line-height: 1; }
 .brand-dot { color: var(--color-accent); }
 .brand-caption { border-left: 1px solid var(--color-line); padding-left: 18px; font-size: .6875rem; line-height: 1.5; letter-spacing: .02em; color: var(--color-muted); }
@@ -241,6 +242,7 @@ figcaption { color: var(--color-muted); font-size: .8125rem; margin-top: 14px; }
   .shell { width: calc(100% - 40px); }
   .header-inner { height: 80px; }
   .brand-word { font-size: 2.8rem; }.brand-caption { font-size: .625rem; }
+  .brand-logo { width: 185px; }
   .menu-toggle:not([hidden]) { display: block; }
   #main-navigation { position: absolute; left: 0; right: 0; top: 80px; display: flex; flex-direction: column; align-items: stretch; background: var(--color-canvas); gap: 0; padding: 16px 20px 24px; border-bottom: 1px solid var(--color-line); }
   .menu-toggle:not([hidden]) + #main-navigation:not(.is-open) { display: none; }

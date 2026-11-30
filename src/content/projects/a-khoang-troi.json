@@ -1,0 +1,33 @@
+{
+  "slug": "a-khoang-troi",
+  "title": "Một khoảng trời",
+  "subtitle": "Sống cùng ánh sáng",
+  "category": "interior",
+  "location": "Quận 7, TP. Hồ Chí Minh",
+  "year": 2025,
+  "area": "145 m²",
+  "image": "/images/timber-room.webp",
+  "alt": "Phòng khách đương đại với sofa sáng màu và bàn gỗ",
+  "featured": true,
+  "materials": [
+    "Gỗ óc chó",
+    "Vải linen",
+    "Đá travertine"
+  ],
+  "summary": "Căn hộ được tổ chức như một dòng chảy liên tục. Những ngăn cách lùi lại để ánh sáng và các sinh hoạt gia đình gặp nhau.",
+  "concept": "Một không gian linh hoạt cho gia đình trẻ, nơi bữa ăn, cuộc trò chuyện và thời gian riêng cùng tồn tại. Đường đi được rút gọn để nhường diện tích cho trải nghiệm sống.",
+  "approach": "Sắc gỗ trầm kết hợp bề mặt vải mềm và đá sáng. Tủ âm tường giúp giữ sự gọn gàng, trong khi hệ chiếu sáng nhiều lớp tạo bầu không khí ấm vào buổi tối.",
+  "gallery": [
+    {
+      "image": "/images/timber-room.webp",
+      "alt": "Nội thất phòng khách với điểm nhấn gỗ",
+      "caption": "Không gian chung với bảng vật liệu ấm."
+    },
+    {
+      "image": "/images/quiet-corner.webp",
+      "alt": "Một góc phòng khách yên tĩnh",
+      "caption": "Những chi tiết vừa đủ cho đời sống hàng ngày."
+    }
+  ],
+  "order": 1
+}

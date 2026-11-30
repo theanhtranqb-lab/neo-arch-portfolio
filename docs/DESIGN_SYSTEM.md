@@ -2,6 +2,8 @@
 
 Hướng được chọn: portfolio studio kiến trúc cao cấp, nền tối. Ngôn ngữ chính: tiếng Việt.
 
+Logo sử dụng tệp màu gốc NEO Arch từ bộ nhận diện đã được người dùng tạo: đỏ burgundy, vàng kim, nền tối. Logo được giữ nguyên ảnh gốc; bảng màu giao diện tối vẫn giữ tinh thần đã duyệt. Trang quản trị dùng Sveltia CMS, có logo này và liên kết trở lại website/hướng dẫn, tách tải JavaScript khỏi các trang công khai.
+
 ## Màu và chữ
 
 | Token | Giá trị | Vai trò |

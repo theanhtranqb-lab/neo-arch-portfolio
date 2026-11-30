@@ -17,7 +17,9 @@ Giải nén `neo-arch-portfolio-source.zip`, chọn thư mục `neo-arch-portfol
 
 Trang chủ, gallery dự án có tìm kiếm/bộ lọc, 6 trang dự án, studio, danh sách + 3 bài viết, liên hệ, credits và 404. Có local WebP, font tự lưu trữ, responsive, lightbox, SEO, sitemap, robots và workflow GitHub Pages. Bộ lọc giữ trạng thái bằng URL và tìm tiếng Việt không dấu.
 
-Site cấu hình trong `src/data/site.ts`; nội dung nằm trong `src/data/projects.ts` và `src/data/journal.ts`. Không cần CMS để chỉnh nội dung. Source được đặt trong nhánh `codex/neo-arch-portfolio` tại workspace gốc, theo dõi `origin/main`; ZIP không mang lịch sử Git.
+Nội dung được lưu ở `src/content/settings/*.json`, `src/content/projects/*.json` và `src/content/journal/*.json`; `src/data/` đọc và kiểm tra dữ liệu bằng Zod. Sveltia CMS ở `/admin/` quản lý các JSON này cùng ảnh trong `public/uploads/`. Cấu hình trường ở `src/cms/config.ts`, validation trước khi lưu ở `src/cms/validate.ts`. Source được đặt trong nhánh `codex/neo-arch-portfolio` tại workspace gốc, theo dõi `origin/main`; ZIP không mang lịch sử Git.
+
+Người dùng đã yêu cầu thêm quản trị trực tuyến bằng GitHub và dùng logo NEO Arch đã tạo trước đây. Logo gốc đã được tìm thấy trong bộ nhận diện trên máy và sao chép nguyên tệp vào `public/brand/neo-arch-original.png`; dùng ở header, footer và CMS. CMS đăng nhập bằng fine-grained GitHub PAT giới hạn repository, Contents: Read and write. OAuth một nút chưa cấu hình; điểm nối là `PUBLIC_CMS_AUTH_URL`, cần GitHub App và authenticator riêng. Trang hướng dẫn đăng nhập ở `/admin/huong-dan/`.
 
 Repository công khai: https://github.com/theanhtranqb-lab/neo-arch-portfolio (nhánh mặc định `main`). Website đã triển khai: https://theanhtranqb-lab.github.io/neo-arch-portfolio/. GitHub Actions tự cập nhật website sau khi push lên `main`.
 

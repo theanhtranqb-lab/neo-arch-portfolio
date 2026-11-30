@@ -6,6 +6,16 @@ Portfolio studio kiến trúc nền tối, viết bằng **Astro 7 + TypeScript 
 
 GitHub Pages đã được bật qua GitHub Actions. Đẩy thay đổi lên nhánh `main` để tự kiểm tra, build và cập nhật website.
 
+**Quản trị:** [Mở bảng quản trị](https://theanhtranqb-lab.github.io/neo-arch-portfolio/admin/) · [Hướng dẫn đăng nhập](https://theanhtranqb-lab.github.io/neo-arch-portfolio/admin/huong-dan/).
+
+## Thay ảnh và nội dung trong trình duyệt
+
+Website có **Sveltia CMS** tại `/admin/`. Bạn có thể sửa trang chủ, studio, dịch vụ, email, logo, dự án, bài viết và tải ảnh lên mà không chỉnh mã nguồn. CMS sử dụng GitHub làm nơi lưu dữ liệu; mỗi lần chọn Publish tạo commit vào `main`, sau đó GitHub Actions build và cập nhật website. Đây là quản trị nội dung trực tuyến theo mô hình Git-based CMS, còn trang công khai tiếp tục được xuất tĩnh để tương thích GitHub Pages.
+
+Bản hiện tại đăng nhập bằng **fine-grained personal access token của GitHub**, chọn riêng repository `neo-arch-portfolio` và quyền **Contents: Read and write**. Token được nhập trong hộp Sign In Using Access Token của CMS; không đưa vào mã nguồn hoặc chat. Hướng dẫn đầy đủ có tại `/admin/huong-dan/`.
+
+Đăng nhập OAuth bằng một nút chưa được cấu hình. Nếu cần, đăng ký GitHub App, triển khai OAuth authenticator và đặt repository variable `PUBLIC_CMS_AUTH_URL` trỏ tới dịch vụ đó. Khi biến được đặt, CMS hiện thêm phương thức OAuth. Không đưa Client Secret vào biến `PUBLIC_*`.
+
 ## Chạy tại máy
 
 Cài Node.js **24.14 trở lên** (khuyến nghị bản trong `.nvmrc`). Giải nén gói source, mở thư mục `neo-arch-portfolio` trong Codex hoặc terminal:
@@ -38,26 +48,33 @@ Nếu npm báo `UNABLE_TO_VERIFY_LEAF_SIGNATURE` trên máy Windows có chứng 
 - Liên hệ: kiểm tra dữ liệu, tạo bản nháp email trên thiết bị; sao chép email; FAQ.
 - 404, trang nguồn ảnh, favicon, SEO/Open Graph, JSON-LD bài viết, sitemap và robots.txt.
 - Menu mobile, thao tác bàn phím, skip link và reduced motion.
+- Quản trị nội dung và thư viện ảnh bằng GitHub; logo màu NEO Arch gốc ở header, footer và trang quản trị.
 
-Tổng cộng **16 trang HTML**, bao gồm trang 404. Các dự án, địa điểm, diện tích, bài viết và thông tin studio đều là **dữ liệu mẫu**. Ảnh Unsplash chỉ minh họa, không phải công trình do NEO thực hiện.
+Tổng cộng **18 trang HTML**, bao gồm 404, trang quản trị và hướng dẫn quản trị. Các dự án, địa điểm, diện tích, bài viết và thông tin studio đều là **dữ liệu mẫu**. Ảnh Unsplash chỉ minh họa, không phải công trình do NEO thực hiện. Nhãn demo được quản lý trong Thương hiệu & Liên hệ; chỉ tắt sau khi đã thay nội dung thật.
 
 ## Đổi nội dung ở đâu?
 
 | Nội dung | Tệp |
 | --- | --- |
-| Thương hiệu, email, địa điểm, dịch vụ | `src/data/site.ts` |
-| Dự án, danh mục và gallery | `src/data/projects.ts` |
-| Bài viết | `src/data/journal.ts` |
+| Thương hiệu, email, địa điểm, logo | `src/content/settings/site.json` |
+| Trang chủ, studio, dịch vụ, liên hệ | `src/content/settings/*.json` |
+| Dự án và gallery | `src/content/projects/*.json` |
+| Bài viết | `src/content/journal/*.json` |
+| Đọc và kiểm tra dữ liệu trước khi render | `src/data/`, `src/lib/content-schema.ts` |
+| Cấu hình trường của CMS | `src/cms/config.ts` |
+| Chặn dữ liệu không hợp lệ trước khi CMS lưu | `src/cms/validate.ts` |
 | Nguồn ảnh | `src/data/images.ts` |
 | Ảnh cục bộ WebP | `public/images/` |
+| Ảnh do CMS tải lên | `public/uploads/` |
+| Logo thương hiệu gốc | `public/brand/neo-arch-original.png` |
 | Token, responsive và kiểu giao diện | `src/styles/global.css` |
 | SEO và khung trang | `src/layouts/Layout.astro` |
 | Triển khai GitHub Pages | `astro.config.mjs`, `scripts/deployment.mjs` |
 | CI / deploy | `.github/workflows/deploy.yml` |
 
-Ảnh có hai kích thước: `<name>.webp` (1800 × 1200) và `<name>-800.webp` (800 × 533). `Picture.astro` tạo `srcset`. Có thể đổi ảnh bằng các tệp cùng tên hoặc cập nhật khóa `image` trong dữ liệu. Nếu dùng kích thước khác, cập nhật `width`, `height` và `srcset` tương ứng. Tải lại ảnh tham khảo nếu cần: `node scripts/download-images.mjs` (cần mạng; build thông thường không tải ảnh).
+Ảnh mẫu có hai kích thước: `<name>.webp` (1800 × 1200) và `<name>-800.webp` (800 × 533). `Picture.astro` chỉ tạo `srcset` khi có tệp cỡ nhỏ thật. Ảnh tải lên được dùng trực tiếp, không phát sinh đường dẫn `-800.webp` giả. CMS giới hạn mỗi ảnh 8 MB và chuẩn hóa tên tệp. Mọi giá trị ảnh trong JSON dùng đường dẫn nội bộ như `/uploads/ten-anh.jpg`; helper thêm base của repository khi render. Tải lại ảnh tham khảo nếu cần: `node scripts/download-images.mjs`.
 
-Email mặc định là `hello@neo-arch.example`, **không nhận thư**. Với địa chỉ `.example`, biểu mẫu hiển thị bản nháp nhưng không tạo liên kết gửi. Thay email thật trong `site.ts` để bật liên kết mở ứng dụng email. Không có backend, cơ sở dữ liệu, gửi thư tự động hay lưu thông tin khách hàng.
+Email mặc định là `hello@neo-arch.example`, **không nhận thư**. Với địa chỉ `.example`, biểu mẫu hiển thị bản nháp nhưng không tạo liên kết gửi. Thay email thật trong CMS hoặc `src/content/settings/site.json` để bật liên kết mở ứng dụng email. Biểu mẫu liên hệ không có backend gửi thư hay lưu thông tin khách hàng.
 
 ## Đưa lên GitHub Pages
 

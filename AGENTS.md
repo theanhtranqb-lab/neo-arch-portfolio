@@ -7,6 +7,8 @@ A Vietnamese architecture/interior portfolio with a premium dark studio aestheti
 ## Main files
 
 - `src/data/`: typed project, journal, image and site content.
+- `src/content/`: JSON content edited by Sveltia CMS. Update these files for content changes; `src/data/` now contains validated readers.
+- `src/cms/`: field configuration and pre-save validation. Keep field names aligned with `src/lib/content-schema.ts`.
 - `src/components/`: reusable Astro UI; `Picture.astro` manages local responsive assets.
 - `src/layouts/Layout.astro`: page shell and SEO.
 - `src/styles/global.css`: design tokens, component styles and breakpoints.
@@ -19,6 +21,10 @@ A Vietnamese architecture/interior portfolio with a premium dark studio aestheti
 - Keep static hosting. Do not introduce server endpoints, secrets or form services without a user request.
 - Use `pathFor()` for internal links, public assets, canonical-related paths and navigation. Never hardcode `/images/` or `/du-an/` in rendered URLs.
 - Keep real photos and fonts local; update source credits when assets change.
+- Preserve the user's original NEO Arch logo in `public/brand/neo-arch-original.png`. Do not replace it with a new wordmark.
+- Keep GitHub tokens, OAuth secrets and browser session state out of files and builds. GitHub authorizes CMS writes; hiding the admin route is not access control. The default sign-in method is a repository-scoped GitHub PAT. OAuth requires an explicitly configured authenticator.
+- CMS media values are local paths such as `/uploads/photo.jpg`. Public pages must prefix the deployment base exactly once via `mediaURL()` or `pathFor()`.
+- Admin routes are noindex and excluded from the public sitemap. Keep the public site static; CMS changes trigger GitHub Pages builds.
 - Keep sample content distinguishable from real studio claims. Do not invent clients, awards, team members or performance metrics.
 - Contact builds an email draft. Never show a successful-send state when nothing was sent. The `.example` email is deliberately a placeholder.
 - Preserve keyboard focus, dialog Escape behavior, native validation and reduced motion.

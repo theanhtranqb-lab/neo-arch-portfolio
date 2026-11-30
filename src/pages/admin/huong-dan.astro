@@ -1,0 +1,36 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { pathFor } from '../../lib/paths';
+---
+<Layout title="Hướng dẫn quản trị" description="Đăng nhập và quản lý nội dung website NEO Arch bằng tài khoản GitHub." noindex>
+  <section class="shell page-heading"><p class="small-label">NEO Arch · Quản trị nội dung</p><h1>Ảnh và câu chữ,<br />trong tay bạn.</h1><p class="muted">Bảng quản trị cho phép chỉnh nội dung và tải ảnh ngay trong trình duyệt. Mỗi lần xuất bản được lưu vào repository GitHub của bạn, sau đó website tự cập nhật qua GitHub Actions.</p><a class="button button-light mt-8" href={pathFor('admin/')}>Mở bảng quản trị</a></section>
+  <article class="shell admin-guide pb-24">
+    <h2>Đăng nhập lần đầu</h2>
+    <p>Trên GitHub Pages, bản hiện tại dùng <strong>token GitHub cá nhân (PAT)</strong> để xác thực tài khoản có quyền sửa repository. Token được nhập trực tiếp trong bảng quản trị, không gửi qua chat.</p>
+    <ol>
+      <li>Đăng nhập tài khoản GitHub <strong>theanhtranqb-lab</strong> hoặc tài khoản đã được cấp quyền ghi vào repository.</li>
+      <li>Mở <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">GitHub → tạo fine-grained personal access token (tab mới)</a>. Chọn Resource owner là <strong>theanhtranqb-lab</strong>, đặt hạn sử dụng phù hợp.</li>
+      <li>Ở Repository access, chọn <strong>Only select repositories</strong>, rồi chọn <strong>neo-arch-portfolio</strong>.</li>
+      <li>Ở Repository permissions, cấp <strong>Contents: Read and write</strong>. Metadata được GitHub cấp đọc mặc định. Bản quản trị xuất bản trực tiếp vào <strong>main</strong>, không cần quyền Administration hay Workflows.</li>
+      <li>Tự tạo token trên GitHub và sao chép một lần. Mở bảng quản trị, chọn <strong>Sign In with Token / Đăng nhập bằng mã truy cập</strong>, dán token rồi xác nhận.</li>
+    </ol>
+    <p>Token cho phép chỉnh nội dung trong repository đã chọn. Khi sử dụng máy dùng chung, đăng xuất sau khi sửa và thu hồi token trong GitHub nếu không còn dùng. Quyền sửa thực tế luôn do GitHub kiểm tra.</p>
+    <h2>Bạn có thể thay đổi gì?</h2>
+    <ul><li><strong>Nội dung website:</strong> logo, tên thương hiệu, email, tiêu đề SEO, chữ và ảnh trang chủ, studio, dịch vụ, chân trang và câu hỏi thường gặp.</li><li><strong>Dự án:</strong> thêm, sửa, xóa, sắp xếp, chọn dự án nổi bật, thay ảnh đại diện và thư viện ảnh.</li><li><strong>Góc nhìn / Bài viết:</strong> thêm bài viết, thay tiêu đề, ngày, ảnh và các đoạn nội dung.</li><li><strong>Thư viện ảnh:</strong> tải JPG, PNG, WebP hoặc AVIF; chọn lại ảnh đã dùng. Giới hạn tải lên 8 MB mỗi tệp.</li></ul>
+    <h2>Cách xuất bản</h2>
+    <ol><li>Chọn nội dung cần sửa và thay ảnh hoặc chữ.</li><li>Kiểm tra các trường bắt buộc. Giữ đường dẫn cũ nếu trang đã được chia sẻ.</li><li>Chọn <strong>Publish / Xuất bản</strong>. Đây là thao tác lưu thay đổi vào nhánh main trên GitHub.</li><li>Chờ GitHub Actions build và triển khai hoàn tất, thường khoảng một vài phút, rồi mở lại trang công khai.</li></ol>
+    <p>Trạng thái đã lưu trong CMS nghĩa là thay đổi đã vào GitHub. Trang công khai chỉ đổi sau khi lần triển khai mới thành công. Xem tiến trình tại <a href="https://github.com/theanhtranqb-lab/neo-arch-portfolio/actions" target="_blank" rel="noopener noreferrer">GitHub Actions (tab mới)</a>. Nếu build lỗi, bản đang chạy trước đó tiếp tục được giữ nguyên.</p>
+    <h2>Về đăng nhập một nút bằng GitHub</h2>
+    <p>Nếu muốn bỏ bước token và dùng nút OAuth “Đăng nhập với GitHub”, cần đăng ký GitHub App và triển khai dịch vụ xác thực. Mã nguồn đã có điểm cấu hình <code>PUBLIC_CMS_AUTH_URL</code> để nối dịch vụ đó. Bản hiện tại sử dụng token và chưa cấu hình dịch vụ OAuth.</p>
+    <p>CMS hỗ trợ giao diện tiếng Việt. Nếu trình duyệt đang dùng tiếng Anh, mở phần Settings của CMS để đổi Language thành Tiếng Việt.</p>
+  </article>
+</Layout>
+<style>
+  .admin-guide { max-width:900px; line-height:1.9; }
+  .admin-guide h2 { font-size:1.8rem; letter-spacing:-.03em; margin-block:44px 22px; }
+  .admin-guide p { color:#bcc3bb; margin-bottom:20px; }
+  .admin-guide ol,.admin-guide ul { padding-left:24px; list-style:revert; margin-block:20px; }
+  .admin-guide li { padding-left:8px; margin-bottom:16px; color:#c6cdc3; }
+  .admin-guide a { text-decoration:underline; text-underline-offset:4px; color:#dbc8a8; }
+  .admin-guide code { font-size:.9em; overflow-wrap:anywhere; }
+</style>

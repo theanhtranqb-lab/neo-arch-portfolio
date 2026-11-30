@@ -1,0 +1,33 @@
+{
+  "slug": "between-the-pines",
+  "title": "Between the Pines",
+  "subtitle": "Ở lại giữa thiên nhiên",
+  "category": "hospitality",
+  "location": "Đà Lạt, Lâm Đồng",
+  "year": 2024,
+  "area": "680 m²",
+  "image": "/images/pine-retreat.webp",
+  "alt": "Ngôi nhà hiện đại giữa cây xanh với những khung kính rộng",
+  "featured": true,
+  "materials": [
+    "Gỗ thông",
+    "Đá bazan",
+    "Kính"
+  ],
+  "summary": "Một ý tưởng nghỉ dưỡng đưa trải nghiệm thiên nhiên trở thành trung tâm. Công trình giữ dáng vẻ lặng lẽ và nhường chỗ cho cảnh quan.",
+  "concept": "Các khối nhà nhỏ phân tán theo địa hình, tạo ra những khoảng riêng tư mà vẫn kết nối qua lối đi chung. Mỗi khung cửa là một cách nhìn khác về khu vườn.",
+  "approach": "Vật liệu bền, dễ bảo trì và phù hợp với khí hậu được ưu tiên. Mái đua tạo vùng chuyển tiếp giữa trong và ngoài, cho phép tận hưởng thiên nhiên cả khi trời mưa.",
+  "gallery": [
+    {
+      "image": "/images/pine-retreat.webp",
+      "alt": "Nhà nghỉ có sân vườn và cửa kính lớn",
+      "caption": "Ranh giới trong và ngoài được mở rộng."
+    },
+    {
+      "image": "/images/garden-house.webp",
+      "alt": "Công trình nằm giữa cây xanh",
+      "caption": "Cảnh quan là một phần của trải nghiệm."
+    }
+  ],
+  "order": 2
+}

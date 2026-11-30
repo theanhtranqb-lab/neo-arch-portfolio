@@ -1,5 +1,13 @@
 # Third-party assets
 
+## NEO Arch brand
+
+`public/brand/neo-arch-original.png` is an unmodified copy of `01_Logo_FullColor_on_Dark.png` from the user's previously created NEO Arch brand export. Its SHA-256 is `42b763d0cda450023ede485905fc08c8b6a1e01d0d0cd078d5bd85d281c43d66`. It is a user-provided brand asset, not Unsplash photography, and is excluded from the source code MIT license.
+
+## Sveltia CMS
+
+Sveltia CMS 5.1.0 is bundled from the pinned npm dependency for the admin route. It uses GitHub as the content backend. Upstream: https://github.com/sveltia/sveltia-cms. Its MIT license is included in `public/licenses/sveltia-cms-MIT.txt`. Localization files may be requested from the upstream package CDN by the CMS when a non-English UI language is chosen.
+
 ## Photography
 
 Images under `public/images/` are local WebP renditions of Unsplash image URLs listed in `src/data/images.ts`. They illustrate a demo portfolio and do not represent NEO projects, authorship, ownership, clients or locations. Source links are also available on `/credits/`.

@@ -1,0 +1,33 @@
+{
+  "slug": "stone-and-sky",
+  "title": "Stone & Sky",
+  "subtitle": "Chạm vào đường chân trời",
+  "category": "hospitality",
+  "location": "Cam Ranh, Khánh Hòa",
+  "year": 2023,
+  "area": "520 m²",
+  "image": "/images/stone-villa.webp",
+  "alt": "Biệt thự nghỉ dưỡng hiện đại với hồ bơi và sân ngoài trời",
+  "featured": false,
+  "materials": [
+    "Đá địa phương",
+    "Gỗ ngoài trời",
+    "Bê tông"
+  ],
+  "summary": "Một ý tưởng biệt thự nghỉ dưỡng đề cao nhịp sống ngoài trời, với hiên rộng và không gian sinh hoạt mở.",
+  "concept": "Hướng nhìn và gió tự nhiên quyết định cách tổ chức mặt bằng. Các khu vực sinh hoạt được kết nối với mặt nước và khoảng trời thoáng.",
+  "approach": "Vật liệu có sắc độ gần cảnh quan giúp công trình hòa vào bối cảnh. Các lớp mái, hiên và lam tạo bóng râm cho sinh hoạt vào ban ngày.",
+  "gallery": [
+    {
+      "image": "/images/stone-villa.webp",
+      "alt": "Hồ bơi phía trước ngôi nhà hiện đại",
+      "caption": "Không gian nghỉ ngơi mở ra ngoài trời."
+    },
+    {
+      "image": "/images/pine-retreat.webp",
+      "alt": "Kiến trúc nhà nghỉ với kính và cây xanh",
+      "caption": "Những lớp không gian nối tiếp."
+    }
+  ],
+  "order": 5
+}

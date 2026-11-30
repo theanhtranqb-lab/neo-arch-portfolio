@@ -4,17 +4,19 @@ import Picture from '../../components/Picture.astro';
 import ContactCTA from '../../components/ContactCTA.astro';
 import { projects, categoryLabel, type Project } from '../../data/projects';
 import { pathFor } from '../../lib/paths';
+import { mediaURL } from '../../lib/media';
+import { site } from '../../data/site';
 export function getStaticPaths() { return projects.map((project, index) => ({ params: { slug: project.slug }, props: { project, next: projects[(index + 1) % projects.length] } })); }
 interface Props { project: Project; next: Project; }
 const { project, next } = Astro.props;
 ---
 <Layout title={project.title} description={project.summary} image={project.image}>
   <div class="shell"><nav class="breadcrumbs" aria-label="Đường dẫn"><a href={pathFor()}>Trang chủ</a><span aria-hidden="true">/</span><a href={pathFor('du-an/')}>Dự án</a><span aria-hidden="true">/</span><span aria-current="page">{project.title}</span></nav>
-    <header class="detail-heading"><div><p class="small-label">{categoryLabel(project.category)} · Dự án ý tưởng</p><h1>{project.title}</h1><p class="subtitle">{project.subtitle}</p></div><dl class="project-facts"><div><dt>Địa điểm dự kiến</dt><dd>{project.location}</dd></div><div><dt>Năm ý tưởng</dt><dd>{project.year}</dd></div><div><dt>Diện tích giả định</dt><dd>{project.area}</dd></div><div><dt>Phạm vi</dt><dd>Kiến trúc & Nội thất</dd></div></dl></header>
+    <header class="detail-heading"><div><p class="small-label">{categoryLabel(project.category)}{site.demo ? ' · Dự án ý tưởng' : ''}</p><h1>{project.title}</h1><p class="subtitle">{project.subtitle}</p></div><dl class="project-facts"><div><dt>{site.demo ? 'Địa điểm dự kiến' : 'Địa điểm'}</dt><dd>{project.location}</dd></div><div><dt>{site.demo ? 'Năm ý tưởng' : 'Năm'}</dt><dd>{project.year}</dd></div><div><dt>{site.demo ? 'Diện tích giả định' : 'Diện tích'}</dt><dd>{project.area}</dd></div><div><dt>Phạm vi</dt><dd>Kiến trúc & Nội thất</dd></div></dl></header>
   </div>
   <div class="detail-cover"><Picture name={project.image} alt={project.alt} eager sizes="100vw" /></div>
   <section class="shell section-space project-story"><div><p class="small-label">Câu chuyện thiết kế</p><h2 class="mt-5">Không gian bắt đầu<br />từ một cảm nhận.</h2><ul class="material-list" aria-label="Bảng vật liệu ý tưởng">{project.materials.map(material => <li>{material}</li>)}</ul></div><div><p class="lead">{project.summary}</p><h3>Ý tưởng</h3><p class="muted">{project.concept}</p><h3>Cách tiếp cận</h3><p class="muted">{project.approach}</p></div></section>
-  <section class="shell" aria-label="Thư viện hình ảnh minh họa"><div class="gallery-grid">{project.gallery.map(photo => <figure><button class="gallery-button" data-lightbox-src={pathFor(`images/${photo.image}.webp`)} data-lightbox-alt={photo.alt} aria-label={`Phóng to: ${photo.alt}`}><Picture name={photo.image} alt={photo.alt} /></button><figcaption>{photo.caption}</figcaption></figure>)}</div><p class="demo-note mt-10">Ảnh tham khảo từ Unsplash, dùng minh họa cho ý tưởng; không mô tả một công trình đã được thực hiện.</p></section>
+  <section class="shell" aria-label="Thư viện hình ảnh"><div class="gallery-grid">{project.gallery.map(photo => <figure><button class="gallery-button" data-lightbox-src={mediaURL(photo.image)} data-lightbox-alt={photo.alt} aria-label={`Phóng to: ${photo.alt}`}><Picture name={photo.image} alt={photo.alt} /></button><figcaption>{photo.caption}</figcaption></figure>)}</div>{site.demo && <p class="demo-note mt-10">Ảnh tham khảo từ Unsplash, dùng minh họa cho ý tưởng; không mô tả một công trình đã được thực hiện.</p>}</section>
   <dialog class="lightbox" aria-label="Ảnh phóng to"><button class="lightbox-close" type="button" autofocus>Đóng ×</button><img id="lightbox-image" alt="" width="1800" height="1200" /></dialog>
   <section class="shell next-project"><div><p class="small-label">Tiếp tục khám phá</p><h2>{next.title}</h2><p class="muted mt-3">{next.subtitle}</p></div><a class="button" href={pathFor(`du-an/${next.slug}/`)}>Xem dự án tiếp theo <span aria-hidden="true">+</span></a></section>
   <ContactCTA />

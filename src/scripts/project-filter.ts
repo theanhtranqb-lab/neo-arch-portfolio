@@ -19,7 +19,7 @@ if (controls && search && count && empty) {
       if (match) total++;
     });
     buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.filter === active)));
-    count!.textContent = `${total} dự án ý tưởng${term || active !== 'all' ? ` / ${cards.length} dự án` : ''}`;
+    count!.textContent = `${total} ${count!.dataset.noun || 'dự án'}${term || active !== 'all' ? ` / ${cards.length} dự án` : ''}`;
     empty!.hidden = total > 0;
     if (syncURL) {
       const url = new URL(location.href);

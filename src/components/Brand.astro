@@ -1,7 +1,7 @@
 ---
 import { pathFor } from '../lib/paths';
+import { site } from '../data/site';
 ---
-<a class="brand" href={pathFor()} aria-label="NEO Arch — Trang chủ">
-  <span class="brand-word">neo<span class="brand-dot">.</span></span>
-  <span class="brand-caption">Architecture<br />& Interiors</span>
+<a class="brand" href={pathFor()} aria-label={`${site.name} — Trang chủ`}>
+  <img class="brand-logo" src={pathFor(site.logo)} alt={site.name} width="631" height="168" decoding="async" />
 </a>

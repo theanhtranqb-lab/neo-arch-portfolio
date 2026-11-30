@@ -1,0 +1,21 @@
+{
+  "eyebrow": "Studio NEO Arch",
+  "heading": "Thiết kế từ\nsự thấu hiểu.",
+  "intro": "Chúng tôi tìm kiếm sự cân bằng giữa con người, kiến trúc và thiên nhiên. Giữa những điều thiết yếu và những cảm xúc rất riêng.",
+  "image": "/images/studio.webp",
+  "alt": "Không gian studio với bàn làm việc chung và nhiều ánh sáng tự nhiên",
+  "valuesHeading": "Vừa đủ. Và có ý nghĩa.",
+  "valuesIntro": "Một không gian đáng sống không cần nói quá nhiều. Nó cần hiểu người ở, tôn trọng bối cảnh và tốt hơn qua từng ngày sử dụng.",
+  "values": [
+    {"title":"Con người trước tiên","text":"Chúng tôi lắng nghe cách bạn sống, làm việc và nghỉ ngơi. Những thói quen nhỏ là nền tảng của một thiết kế phù hợp."},
+    {"title":"Trung thực với vật liệu","text":"Giữ lại vẻ đẹp tự nhiên của gỗ, đá và bê tông. Lựa chọn bề mặt vì trải nghiệm, độ bền và cách chúng thay đổi cùng thời gian."},
+    {"title":"Gắn với nơi chốn","text":"Ánh sáng, hướng gió và cảnh quan không phải phần bổ sung. Chúng là chất liệu để tạo nên bản sắc riêng của công trình."}
+  ],
+  "processHeading": "Một hành trình cùng nhau.",
+  "steps": [
+    {"title":"Lắng nghe","text":"Trao đổi mong muốn, thói quen, bối cảnh và ngân sách dự kiến."},
+    {"title":"Định hình","text":"Phát triển ý tưởng, mặt bằng và tinh thần vật liệu phù hợp."},
+    {"title":"Hoàn thiện","text":"Triển khai thiết kế, chi tiết kỹ thuật và phối hợp các bộ môn."},
+    {"title":"Hiện thực hóa","text":"Đồng hành trong quá trình thi công và hoàn thiện không gian."}
+  ]
+}
