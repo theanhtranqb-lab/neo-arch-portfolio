@@ -1,0 +1,33 @@
+{
+  "slug": "urbans",
+  "title": "Urban Sanctuary",
+  "subtitle": "Không chỉ là nơi để sống, mà còn là nơi để tâm hồn tìm về sự an nhiên.",
+  "category": "interior",
+  "location": "Hà nội",
+  "year": 2026,
+  "area": "520m2",
+  "image": "/uploads/20260412_phong-khach-4.jpg",
+  "alt": ".",
+  "featured": false,
+  "order": 100,
+  "materials": [
+    "Gỗ",
+    "Đá",
+    "Kính"
+  ],
+  "summary": ".",
+  "concept": "Giữa nhịp sống hối hả của đô thị, không gian sống được kiến tạo như một khoảng lặng bình yên, nơi thiên nhiên, kiến trúc và cảm xúc con người giao hòa.  Sự kết hợp giữa gỗ, đá, mặt nước và cây xanh mang đến vẻ đẹp mộc mạc nhưng tinh tế. Ngôn ngữ nội thất hiện đại đan xen nét văn hóa Á Đông, tạo nên một không gian sang trọng, ấm áp và giàu chiều sâu cảm xúc.  Tiểu cảnh thủy sinh bên khung cửa lớn đưa thiên nhiên vào lòng ngôi nhà. Ánh sáng tự nhiên, sắc xanh của cây lá và những gợn nước nhẹ nhàng tạo nên sự cân bằng giữa động và tĩnh.  Không gian thưởng trà, âm nhạc và sinh hoạt gia đình được kết nối hài hòa, nuôi dưỡng những giá trị tinh thần và những khoảnh khắc sum vầy.  Không chỉ là nơi để sống, mà còn là nơi để tâm hồn tìm về sự an nhiên.",
+  "approach": ".",
+  "gallery": [
+    {
+      "image": "/uploads/20260412_phong-khach-1.jpg",
+      "alt": "Không gian phòng khách liên thông với khu thưởng trà, mang phong cách hiện đại kết hợp tinh thần Á Đông. Sắc ấm của gỗ, vẻ đẹp tự nhiên của đá cùng ánh sáng và cây xanh tạo nên một không gian sống sang trọng, thư thái và gần gũi với thiên nhiên.",
+      "caption": "Góc nhìn từ khu thưởng trà hướng về phòng khách và tiểu cảnh xanh – sự giao hòa giữa kiến trúc, thiên nhiên và nghệ thuật sống."
+    },
+    {
+      "image": "/uploads/20260412_phong-khach-9.jpg",
+      "alt": "Không gian thưởng trà mang đậm tinh thần Á Đông, nổi bật với bàn gỗ nguyên tấm, tranh sơn thủy và hệ tủ trưng bày trà cụ, tạo nên vẻ đẹp mộc mạc, thanh tao và tĩnh tại",
+      "caption": "Góc thưởng trà – nét thiền Á Đông trong không gian sống hiện đại."
+    }
+  ]
+}
